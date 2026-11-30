@@ -17,3 +17,11 @@ spec:
           image: ghcr.io/srkang4/guestbook:f2ca997156ec16a21e3a9d1afdd61d237c8f47e5
           ports:
             - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: guestbook-config
+            - secretRef:
+                name: guestbook-secret
+          env:
+            - name: REDIS_PORT
+              value: "6379"
